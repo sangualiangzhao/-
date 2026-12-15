@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  
+  --color-apple-blue: #007AFF;
+  --color-apple-green: #34C759;
+  --color-apple-red: #FF3B30;
+  --color-apple-purple: #AF52DE;
+  --color-apple-gray: #8E8E93;
+  
+  /* Clean Professional Light Mode */
+  --color-ios-bg: #F4F5F7;
+  --color-ios-secondary: #FFFFFF;
+  --color-ios-text: #111827;
+  --color-ios-text-secondary: #4B5563;
+  --color-border: #E5E7EB;
+  
+  --shadow-ios: 0 8px 30px rgba(0, 0, 0, 0.04), 0 4px 10px rgba(0, 0, 0, 0.02);
+  --shadow-ios-lg: 0 20px 40px rgba(0, 0, 0, 0.08), 0 8px 16px rgba(0, 0, 0, 0.04);
+}
+
+@layer base {
+  body {
+    @apply bg-ios-bg text-ios-text font-sans antialiased;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(0, 122, 255, 0.04) 0%, transparent 50%),
+      radial-gradient(circle at 85% 30%, rgba(255, 59, 48, 0.04) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    --color-ios-bg: #000000;
+    --color-ios-secondary: #1C1C1E;
+    --color-ios-text: #F2F2F7;
+    --color-ios-text-secondary: #8E8E93;
+    --color-border: #38383A;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(0, 122, 255, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 85% 30%, rgba(255, 59, 48, 0.1) 0%, transparent 50%);
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/80 backdrop-blur-2xl border border-black/5 shadow-sm;
+  }
+  .dark .glass {
+    @apply bg-[#1C1C1E]/80 border border-white/10;
+  }
+  
+  .glass-dark {
+    @apply bg-gray-50/80 backdrop-blur-xl border border-black/5;
+  }
+  .dark .glass-dark {
+    @apply bg-[#2C2C2E]/80 border border-white/10;
+  }
+
+  .apple-card {
+    @apply bg-white/90 backdrop-blur-3xl border border-black/5 rounded-[1.5rem] transition-all duration-300 shadow-ios;
+  }
+  .dark .apple-card {
+    @apply bg-[#1C1C1E]/90 border border-white/10 shadow-none;
+  }
+
+  .apple-button-primary {
+    @apply bg-black text-white px-5 py-2.5 rounded-xl font-medium transition-all active:scale-[0.98] hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm;
+  }
+  .dark .apple-button-primary {
+    @apply bg-white text-black hover:bg-gray-200;
+  }
+
+  .apple-button-secondary {
+    @apply bg-white border border-black/5 px-5 py-2.5 rounded-xl font-medium transition-all active:scale-[0.98] hover:bg-gray-50 text-ios-text shadow-sm;
+  }
+  .dark .apple-button-secondary {
+    @apply bg-[#2C2C2E] border border-white/10 text-white hover:bg-[#38383A];
+  }
+
+  .apple-input {
+    @apply bg-black/5 border border-transparent rounded-[1rem] px-4 py-2.5 text-sm focus:outline-none focus:ring-4 focus:ring-apple-blue/20 focus:border-apple-blue transition-all text-ios-text placeholder:text-ios-text-secondary/70 shadow-inner;
+  }
+  .dark .apple-input {
+    @apply bg-[#1C1C1E] border-white/10 shadow-none focus:border-apple-blue focus:ring-apple-blue/30;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-black/10 rounded-full hover:bg-black/20 transition-colors;
+  }
+  .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-white/10 hover:bg-white/20;
+  }
+}
